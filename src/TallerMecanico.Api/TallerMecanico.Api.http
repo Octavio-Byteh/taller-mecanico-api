@@ -1,0 +1,70 @@
+@base = http://localhost:5080
+
+### Listar clientes
+GET {{base}}/api/clientes
+
+### Buscar clientes por nombre
+GET {{base}}/api/clientes?buscar=Juan
+
+### Registrar cliente
+POST {{base}}/api/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Ana Morales Díaz",
+  "telefono": "2381000004",
+  "email": "ana.morales@ejemplo.com"
+}
+
+### Registrar vehículo (las placas se normalizan a TXE7890)
+POST {{base}}/api/vehiculos
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "anio": 2022,
+  "placas": "txe-78-90",
+  "vin": null,
+  "kilometraje": 35000
+}
+
+### Abrir orden de servicio
+POST {{base}}/api/ordenes
+Content-Type: application/json
+
+{
+  "vehiculoId": 2,
+  "descripcionFalla": "Vibración al acelerar",
+  "kilometrajeIngreso": 121000
+}
+
+### Agregar mano de obra
+POST {{base}}/api/ordenes/6/detalles
+Content-Type: application/json
+
+{
+  "tipo": "ManoDeObra",
+  "descripcion": "Balanceo y rotación",
+  "cantidad": 1,
+  "precioUnitario": 350
+}
+
+### Avanzar estado
+PATCH {{base}}/api/ordenes/6/estado
+Content-Type: application/json
+
+{
+  "nuevoEstado": "EnDiagnostico",
+  "diagnostico": "Llantas desbalanceadas"
+}
+
+### Órdenes en reparación
+GET {{base}}/api/ordenes?estado=EnReparacion
+
+### Historial de un vehículo
+GET {{base}}/api/vehiculos/1/historial
+
+### Reporte de ingresos 2026
+GET {{base}}/api/reportes/ingresos-mensuales/2026
