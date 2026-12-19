@@ -119,7 +119,7 @@ Ejemplo de error cuando se rompe una regla:
 
 ## Próximos pasos
 
-- [ ] Frontend en Angular para el mostrador del taller
+- [ ] Frontend en Angular (https://github.com/Octavio-Byteh/taller-mecanico-web) para el mostrador del taller
 - [ ] Autenticación con JWT y roles (recepción, mecánico, administrador)
 - [ ] Endpoint para `sp_ConceptosMasCobrados`
 - [ ] Contenedores con Docker Compose (API + SQL Server)
